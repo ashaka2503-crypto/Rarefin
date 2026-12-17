@@ -1,0 +1,10 @@
+import { readFileSync } from 'node:fs';
+import { parseSubjects } from './src/knowledge/discovery.ts';
+import { update } from './scripts/publish-subjects.mjs';
+import assert from 'node:assert/strict';
+const raw = readFileSync('work/feed/subjects.json', 'utf8');
+parseSubjects(raw);
+const entries = new Map(JSON.parse(raw).data);
+assert.equal(update(entries, entries.keys().next().value, []), false);
+assert.throws(() => parseSubjects('{"release":21,"sequence":1,"data":[]}'));
+console.log('Validated', entries.size, 'casual subjects');
