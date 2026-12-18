@@ -1,9 +1,10 @@
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { existsSync, readFileSync, writeFileSync, renameSync } from 'node:fs';
+import { mkdirSync, existsSync, readFileSync, writeFileSync, renameSync } from 'node:fs';
 import { clean } from './clean-label.mjs';
 import { titleKey } from '../src/knowledge/titleKey.ts';
-import { discover } from './find-subjects.mjs';
+import { researchSources } from './research-sources.mjs';
+import { discover, fileKey } from './find-subjects.mjs';
 
 // Check the linked article's subject, not just an incidental keyword in its title.
 const rules = {
@@ -68,7 +69,8 @@ export function corroborates(key, row, page) {
   if (/\b(?:fictional|son of a|daughter of a|may refer to|disambiguation)\b/i.test(intro)) return false;
   const name = titleKey(row.name);
   return (
-    (titleKey(page.title).includes(name) || titleKey(intro).includes(name)) && rules[key].test(intro)
+    (titleKey(page.title).includes(name) || titleKey(intro).includes(name)) &&
+    (researchSources.get(key)?.rule ?? rules[key]).test(intro)
   );
 }
 function articles(rows) {
@@ -80,7 +82,7 @@ function articles(rows) {
       '--max-time',
       '18',
       '-A',
-      'RarefinKnowledge/1.0 (offline trivia research)',
+      'RarefinKnowledge/2.0 (https://github.com/ashaka2503-crypto/Rarefin)',
       'https://en.wikipedia.org/w/api.php',
       '--data-urlencode',
       'action=query',
@@ -113,11 +115,17 @@ const matches = (entry, row) =>
     ? entry.digest === fingerprint(row)
     : entry?.name === row.name && entry?.title === row.title;
 
-export function verify(key, refresh = false, batches = 4) {
-  if (!Object.hasOwn(rules, key)) throw Error('Unapproved subject');
-  const path = 'work/discover/' + key;
-  const rows = candidates(refresh ? discover(key) : readFileSync(path + '.tsv', 'utf8'));
-  const file = path + '.json';
+export function verify(key, refresh = false, batches = 4, afterPage = () => {}) {
+  if (!researchSources.has(key) && !Object.hasOwn(rules, key)) throw Error('Unapproved subject');
+  const path = 'work/discover/' + fileKey(key);
+  const state = refresh ? 'work/discover/checks/' + fileKey(key) : path;
+  if (refresh) mkdirSync('work/discover/checks', {recursive:true});
+  const cursor = state + '.offset.json';
+  const offset =
+    refresh && researchSources.has(key) && existsSync(cursor) ? Number(readFileSync(cursor)) : 0;
+  const text = refresh ? discover(key, offset) : readFileSync(path + '.tsv', 'utf8');
+  const rows = candidates(text);
+  const file = state + '.json';
   const old = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : {};
   const due = rows
     .filter((r) => !matches(old[r.qid], r) || Date.now() - old[r.qid].at > 30 * 86400000)
@@ -133,6 +141,15 @@ export function verify(key, refresh = false, batches = 4) {
     }
     writeFileSync(file + '.tmp', JSON.stringify(old));
     renameSync(file + '.tmp', file);
+  }
+  if (refresh && researchSources.has(key) && due.length <= 20 * batches) {
+    afterPage(() => {
+      writeFileSync(
+        cursor + '.tmp',
+        String(text.trimEnd().split('\n').length === 201 ? offset + 200 : 0),
+      );
+      renameSync(cursor + '.tmp', cursor);
+    });
   }
   return rows.filter((r) => eligible(r.name) && old[r.qid]?.accepted && matches(old[r.qid], r));
 }

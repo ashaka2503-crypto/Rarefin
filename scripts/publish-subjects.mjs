@@ -1,3 +1,4 @@
+import { Buffer } from 'node:buffer';
 import { readFileSync, writeFileSync, renameSync, existsSync, mkdirSync } from 'node:fs';
 import { proposals, parseSubjects } from '../src/knowledge/discovery.ts';
 import { titleKey } from '../src/knowledge/titleKey.ts';
@@ -10,8 +11,11 @@ function encode(data) {
   parseSubjects(raw);
   return raw;
 }
-export function update(data, id, rows) {
+export function merge(previous, rows) {
   const labels = new Map(rows.map((r) => [titleKey(r.name), r.name]).filter(([k]) => k.length >= 3));
+  const prior = previous?.join('\t').split('\t') ?? [];
+  for (const label of prior) labels.set(titleKey(label), label);
+  if (labels.size <= prior.length) return;
   const keys = [...labels.keys()].sort();
   const pages = [];
   for (let i = 0; i < keys.length; i += 256)
@@ -21,7 +25,11 @@ export function update(data, id, rows) {
         .map((k) => labels.get(k))
         .join('\t'),
     );
-  if (keys.length < (data.get(id)?.join('\t').split('\t').length ?? 0)) return false;
+  return pages;
+}
+export function update(data, id, rows) {
+  const pages = merge(data.get(id), rows);
+  if (!pages) return false;
   encode(new Map([[id, pages]]));
   data.set(id, pages);
   return true;

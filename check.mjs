@@ -1,4 +1,5 @@
-import { readFileSync } from 'node:fs';
+import { manifest } from './scripts/expand-research.mjs';
+import { existsSync, readFileSync } from 'node:fs';
 import { parseSubjects } from './src/knowledge/discovery.ts';
 import { update } from './scripts/publish-subjects.mjs';
 import assert from 'node:assert/strict';
@@ -8,3 +9,12 @@ const entries = new Map(JSON.parse(raw).data);
 assert.equal(update(entries, entries.keys().next().value, []), false);
 assert.throws(() => parseSubjects('{"release":21,"sequence":1,"data":[]}'));
 console.log('Validated', entries.size, 'casual subjects');
+
+if (existsSync('work/feed/research.json')) {
+  const sizes = manifest();
+  assert.deepEqual(JSON.parse(readFileSync('work/feed/research.json')), sizes);
+  console.log(
+    'Verified research labels',
+    sizes.reduce((a, b) => a + b, 0),
+  );
+}

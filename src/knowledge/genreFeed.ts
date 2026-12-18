@@ -76,7 +76,7 @@ export function createFeed() {
       const pages = index.get(q.id);
       if (!pages || q.prompt.includes(' other than “')) return q;
       const copy = { ...q };
-      pinned.set(copy, pages);
+      pinned.set(copy, [...(pinned.get(q) ?? []), ...pages]);
       return copy;
     },
   };

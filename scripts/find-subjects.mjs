@@ -1,3 +1,4 @@
+import { researchSources } from './research-sources.mjs';
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
 
@@ -16,15 +17,25 @@ export const ids = {
   guitar: 'Q855091',
 };
 const people = new Set(['magic', 'pirates', 'comedy', 'wrestling', 'guitar']);
-export function discover(key) {
-  if (!Object.hasOwn(ids, key)) throw Error('Unknown source');
+export const fileKey = (key) => key.replaceAll('/', '-');
+export function discover(key, offset = 0) {
+  const source = researchSources.get(key);
+  if (!Number.isSafeInteger(offset) || offset < 0) throw Error('Bad offset');
+  if (!source && !Object.hasOwn(ids, key)) throw Error('Unknown source');
   const type = ids[key];
   const relationship = people.has(key)
     ? 'wdt:P31 wd:Q5; wdt:P106'
     : ['deserts', 'parks', 'falls'].includes(key)
       ? 'wdt:P31/wdt:P279*'
       : '(wdt:P31|wdt:P279)/wdt:P279*';
-  const query = `SELECT DISTINCT ?item ?name ?n ?article WHERE {
+  const query = source
+    ? `SELECT DISTINCT ?item ?name ?n ?article WHERE {
+  ?item ${source.pattern}; wikibase:sitelinks ?n; rdfs:label ?name.
+  ${source.filter ?? ''}
+  ?article schema:about ?item; schema:isPartOf <https://en.wikipedia.org/>.
+  FILTER(lang(?name) IN ("en","mul") && ?n>=2)
+} ORDER BY ${key.startsWith('research/') ? 'DESC' : 'ASC'}(?n) ?item ?name LIMIT 200 OFFSET ${offset}`
+    : `SELECT DISTINCT ?item ?name ?n ?article WHERE {
   ?item ${relationship} wd:${type}; wikibase:sitelinks ?n; rdfs:label ?name.
   ?article schema:about ?item; schema:isPartOf <https://en.wikipedia.org/>.
   FILTER(lang(?name) IN ("en","mul") && ?n>=2 && ?item!=wd:${type})
@@ -35,9 +46,9 @@ export function discover(key) {
       '-fsSG',
       '--compressed',
       '--max-time',
-      '48',
+      '45',
       '-A',
-      'RarefinKnowledge/1.0 (offline trivia research)',
+      'RarefinKnowledge/2.0 (https://github.com/ashaka2503-crypto/Rarefin)',
       'https://query.wikidata.org/sparql',
       '-H',
       'Accept: text/tab-separated-values',
@@ -48,12 +59,12 @@ export function discover(key) {
   );
   if (
     !data.startsWith('?item\t?name\t?n\t?article\n') ||
-    !data.endsWith('>\n') ||
+    (!data.endsWith('>\n') && data.split('\n').length !== 2) ||
     data.includes('Exception\n')
   )
     throw Error('Incomplete response');
   mkdirSync('work/discover', { recursive: true });
-  writeFileSync('work/discover/' + key + '.tsv', data);
+  writeFileSync('work/discover/' + fileKey(key) + '.tsv', data);
   return data;
 }
 if (import.meta.main)

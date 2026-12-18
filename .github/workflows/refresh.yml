@@ -2,7 +2,7 @@ name: Refresh Rarefin casual subjects
 on:
   workflow_dispatch:
   schedule:
-    - cron: '23 * * * *'
+    - cron: '17,47 * * * *'
 permissions:
   contents: write
 concurrency: rarefin-subjects
@@ -10,20 +10,27 @@ jobs:
   refresh:
     if: github.event.repository.private == false && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 14
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
+      - uses: actions/cache@v4
+        with:
+          path: work/discover/checks
+          key: checked-v23-${{ github.run_id }}
+          restore-keys: checked-v23-
       - name: Check one subject and retain the last good feed
-        id: research
         run: node scripts/publish-subjects.mjs
+      - name: Check one subject per research category
+        if: always() && !cancelled()
+        run: node scripts/expand-research.mjs
       - name: Validate and persist progress even when one source fails
-        if: success() || steps.research.outcome == 'failure'
+        if: always() && !cancelled()
         run: |
           node check.mjs
-          git add -- work/feed/subjects.json work/discover/*.json
+          git add -- work/feed/*.json work/discover/next.json work/discover/round.json
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
