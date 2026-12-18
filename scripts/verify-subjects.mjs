@@ -31,6 +31,7 @@ export function candidates(text) {
     const [item, raw, count, article] = line.split('\t');
     const qid = item.match(/^<http:\/\/www\.wikidata\.org\/entity\/(Q\d+)>$/)?.[1];
     const url = article?.match(/^<https:\/\/en\.wikipedia\.org\/wiki\/([^>]+)>$/)?.[1];
+    if (qid && url && raw === '') continue;
     if (!qid || !url || !/^\d+$/.test(count) || !/"@(en|mul)$/.test(raw))
       throw Error('Malformed evidence');
     const name = JSON.parse(raw.replace(/@(en|mul)$/, ''));
@@ -119,7 +120,7 @@ export function verify(key, refresh = false, batches = 4, afterPage = () => {}) 
   if (!researchSources.has(key) && !Object.hasOwn(rules, key)) throw Error('Unapproved subject');
   const path = 'work/discover/' + fileKey(key);
   const state = refresh ? 'work/discover/checks/' + fileKey(key) : path;
-  if (refresh) mkdirSync('work/discover/checks', {recursive:true});
+  if (refresh) mkdirSync('work/discover/checks', { recursive: true });
   const cursor = state + '.offset.json';
   const offset =
     refresh && researchSources.has(key) && existsSync(cursor) ? Number(readFileSync(cursor)) : 0;

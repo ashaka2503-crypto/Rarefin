@@ -28,13 +28,21 @@ export function discover(key, offset = 0) {
     : ['deserts', 'parks', 'falls'].includes(key)
       ? 'wdt:P31/wdt:P279*'
       : '(wdt:P31|wdt:P279)/wdt:P279*';
+  // Page entities before expanding multilingual labels. Large film genres otherwise
+  // sort millions of rows and can exceed the public endpoint's time budget.
   const query = source
     ? `SELECT DISTINCT ?item ?name ?n ?article WHERE {
-  ?item ${source.pattern}; wikibase:sitelinks ?n; rdfs:label ?name.
-  ${source.filter ?? ''}
-  ?article schema:about ?item; schema:isPartOf <https://en.wikipedia.org/>.
-  FILTER(lang(?name) IN ("en","mul") && ?n>=2)
-} ORDER BY ${key.startsWith('research/') ? 'DESC' : 'ASC'}(?n) ?item ?name LIMIT 200 OFFSET ${offset}`
+  { SELECT DISTINCT ?item ?n ?article WHERE {
+      ?item ${source.pattern}; wikibase:sitelinks ?n.
+      ${source.filter ?? ''}
+      ?article schema:about ?item; schema:isPartOf <https://en.wikipedia.org/>.
+      FILTER(?n>=2)
+    } ORDER BY ${key.startsWith('research/') ? 'DESC' : 'ASC'}(?n) ?item LIMIT 200 OFFSET ${offset}
+  }
+  OPTIONAL { ?item rdfs:label ?en. FILTER(lang(?en)="en") }
+  OPTIONAL { ?item rdfs:label ?mul. FILTER(lang(?mul)="mul") }
+  BIND(COALESCE(?en,?mul) AS ?name)
+} ORDER BY ${key.startsWith('research/') ? 'DESC' : 'ASC'}(?n) ?item`
     : `SELECT DISTINCT ?item ?name ?n ?article WHERE {
   ?item ${relationship} wd:${type}; wikibase:sitelinks ?n; rdfs:label ?name.
   ?article schema:about ?item; schema:isPartOf <https://en.wikipedia.org/>.
