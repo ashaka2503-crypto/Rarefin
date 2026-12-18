@@ -68,6 +68,13 @@ export function corroborates(key, row, page) {
     return false;
   const intro = page.extract.split('\n')[0].slice(0, 430);
   if (/\b(?:fictional|son of a|daughter of a|may refer to|disambiguation)\b/i.test(intro)) return false;
+  const genre = researchSources.get(key)?.genre;
+  if (genre) {
+    // Ignore the title itself. An incidental shared word in the title is not evidence.
+    const description = titleKey(intro).replace(titleKey(row.name), ' ');
+    if (!(' ' + description.replace(/[^a-z0-9]+/g, ' ') + ' ').includes(' ' + titleKey(genre) + ' '))
+      return false;
+  }
   const name = titleKey(row.name);
   return (
     (titleKey(page.title).includes(name) || titleKey(intro).includes(name)) &&
@@ -143,7 +150,8 @@ export function verify(key, refresh = false, batches = 4, afterPage = () => {}) 
     writeFileSync(file + '.tmp', JSON.stringify(old));
     renameSync(file + '.tmp', file);
   }
-  if (refresh && researchSources.has(key) && due.length <= 20 * batches) {
+  const checkedPage = key.startsWith('auto/') && rows.every((r) => matches(old[r.qid], r));
+  if (refresh && researchSources.has(key) && (checkedPage || due.length <= 20 * batches)) {
     afterPage(() => {
       writeFileSync(
         cursor + '.tmp',

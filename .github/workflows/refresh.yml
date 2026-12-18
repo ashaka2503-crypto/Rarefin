@@ -10,7 +10,7 @@ jobs:
   refresh:
     if: github.event.repository.private == false && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 14
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -26,11 +26,15 @@ jobs:
       - name: Check one subject per research category
         if: always() && !cancelled()
         run: node scripts/expand-research.mjs
+      - name: Discover and verify a new casual genre
+        if: always() && !cancelled()
+        run: node scripts/auto-genres.mjs
       - name: Validate and persist progress even when one source fails
         if: always() && !cancelled()
         run: |
           node check.mjs
           git add -- work/feed/*.json work/discover/next.json work/discover/round.json
+          if test -f work/discover/planner.json; then git add -- work/discover/planner.json; fi
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

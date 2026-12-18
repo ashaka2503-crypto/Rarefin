@@ -51,8 +51,13 @@ for (const [scope, id] of targets) {
   const [group, genre] = scope.split('/');
   if (!/^Q\d+$/.test(genre) || !id.startsWith('gen/' + group + '/'))
     throw Error('Invalid genre mapping');
+  researchSources.set(id, mediaSource(group, genre));
+}
+export function mediaSource(group, genre) {
+  if (!Object.hasOwn(media, group) || !/^Q[1-9]\d{0,10}$/.test(genre))
+    throw Error('Invalid media source');
   const [kind, rule] = media[group];
   const pattern = 'wdt:P136 wd:' + genre + '; ' + kind;
   const filter = group === 'bands' ? 'FILTER(?kind IN (wd:Q215380,wd:Q5))' : '';
-  researchSources.set(id, { group, rule, pattern, filter });
+  return { group, rule, pattern, filter };
 }

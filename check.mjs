@@ -1,3 +1,4 @@
+import { parseGenres } from './src/knowledge/genreDiscovery.ts';
 import { manifest } from './scripts/expand-research.mjs';
 import { existsSync, readFileSync } from 'node:fs';
 import { parseSubjects } from './src/knowledge/discovery.ts';
@@ -17,4 +18,9 @@ if (existsSync('work/feed/research.json')) {
     'Verified research labels',
     sizes.reduce((a, b) => a + b, 0),
   );
+}
+
+if (existsSync('work/feed/genres.json')) {
+  const genres = parseGenres(readFileSync('work/feed/genres.json', 'utf8'));
+  console.log('Verified automatic genres', genres.length);
 }

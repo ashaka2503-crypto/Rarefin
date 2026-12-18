@@ -33,16 +33,17 @@ export function discover(key, offset = 0) {
   const query = source
     ? `SELECT DISTINCT ?item ?name ?n ?article WHERE {
   { SELECT DISTINCT ?item ?n ?article WHERE {
-      ?item ${source.pattern}; wikibase:sitelinks ?n.
+      ${source.constraint ?? `?item ${source.pattern}.`}
+      ?item wikibase:sitelinks ?n.
       ${source.filter ?? ''}
       ?article schema:about ?item; schema:isPartOf <https://en.wikipedia.org/>.
       FILTER(?n>=2)
-    } ORDER BY ${key.startsWith('research/') ? 'DESC' : 'ASC'}(?n) ?item LIMIT 200 OFFSET ${offset}
+    } ORDER BY ${key.startsWith('research/') || key.startsWith('auto/') ? 'DESC' : 'ASC'}(?n) ?item LIMIT 200 OFFSET ${offset}
   }
   OPTIONAL { ?item rdfs:label ?en. FILTER(lang(?en)="en") }
   OPTIONAL { ?item rdfs:label ?mul. FILTER(lang(?mul)="mul") }
   BIND(COALESCE(?en,?mul) AS ?name)
-} ORDER BY ${key.startsWith('research/') ? 'DESC' : 'ASC'}(?n) ?item`
+} ORDER BY ${key.startsWith('research/') || key.startsWith('auto/') ? 'DESC' : 'ASC'}(?n) ?item`
     : `SELECT DISTINCT ?item ?name ?n ?article WHERE {
   ?item ${relationship} wd:${type}; wikibase:sitelinks ?n; rdfs:label ?name.
   ?article schema:about ?item; schema:isPartOf <https://en.wikipedia.org/>.
