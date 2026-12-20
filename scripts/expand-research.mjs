@@ -1,3 +1,4 @@
+import { overflow } from './overflow.mjs';
 import { Buffer } from 'node:buffer';
 import { partition, partitions } from '../src/knowledge/checkResearch.ts';
 import { existsSync, readFileSync, writeFileSync, renameSync, mkdirSync } from 'node:fs';
@@ -55,7 +56,14 @@ export function publish(id, rows) {
     parseResearch(raw, allowed);
     for (const [key, pages] of JSON.parse(raw).data) data.set(key, pages);
   }
-  const added = extend(data, id, rows);
+  let added;
+  try {
+    added = extend(data, id, rows);
+  } catch (error) {
+    if (error.message !== 'Research feed full' || !data.has(id)) throw error;
+    overflow(id, data.get(id).join('\t').split('\t'), rows);
+    return { added: 0, published: true };
+  }
   if (added) {
     save(file, JSON.stringify({ release: 23, sequence: 1, data: [...data] }));
     save('work/feed/research.json', JSON.stringify(manifest()));
@@ -73,7 +81,7 @@ if (import.meta.main) {
   for (const id of tasks) {
     try {
       let advance;
-      const rows = verify(id, true, 2, (fn) => {
+      const rows = verify(id, true, 5, (fn) => {
         advance = fn;
       });
       const { added, published } = publish(id, rows);

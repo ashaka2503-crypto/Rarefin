@@ -1,3 +1,4 @@
+import { overflow } from './overflow.mjs';
 import { Buffer } from 'node:buffer';
 import { readFileSync, writeFileSync, renameSync, existsSync, mkdirSync } from 'node:fs';
 import { proposals, parseSubjects } from '../src/knowledge/discovery.ts';
@@ -30,7 +31,7 @@ export function merge(previous, rows) {
 export function update(data, id, rows) {
   const pages = merge(data.get(id), rows);
   if (!pages) return false;
-  encode(new Map([[id, pages]]));
+  encode(new Map(data).set(id, pages));
   data.set(id, pages);
   return true;
 }
@@ -55,10 +56,14 @@ if (import.meta.main) {
     topics = [topics[i]];
   }
   for (const { id } of topics) {
-    const rows = verify(id.slice(9), !seed, seed ? 0 : 2);
+    const rows = verify(id.slice(9), !seed, seed ? 0 : 5);
     try {
       if (update(data, id, rows)) console.log(id, rows.length);
     } catch (error) {
+      if (!seed && error.message === 'Oversized feed' && data.has(id)) {
+        overflow(id, data.get(id).join('\t').split('\t'), rows);
+        continue;
+      }
       if (!error.message.startsWith('Insufficient')) throw error;
       console.log('Held back', id);
     }

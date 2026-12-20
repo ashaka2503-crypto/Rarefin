@@ -1,5 +1,5 @@
 import { researchSources } from './research-sources.mjs';
-import { execFileSync } from 'node:child_process';
+import { request } from './research-request.mjs';
 import { mkdirSync, writeFileSync } from 'node:fs';
 
 export const ids = {
@@ -18,7 +18,7 @@ export const ids = {
 };
 const people = new Set(['magic', 'pirates', 'comedy', 'wrestling', 'guitar']);
 export const fileKey = (key) => key.replaceAll('/', '-');
-export function discover(key, offset = 0) {
+export function discover(key, offset = 0, cache) {
   const source = researchSources.get(key);
   if (!Number.isSafeInteger(offset) || offset < 0) throw Error('Bad offset');
   if (!source && !Object.hasOwn(ids, key)) throw Error('Unknown source');
@@ -49,29 +49,33 @@ export function discover(key, offset = 0) {
   ?article schema:about ?item; schema:isPartOf <https://en.wikipedia.org/>.
   FILTER(lang(?name) IN ("en","mul") && ?n>=2 && ?item!=wd:${type})
 } ORDER BY DESC(?n) LIMIT 5000`;
-  const data = execFileSync(
-    'curl',
-    [
-      '-fsSG',
-      '--compressed',
-      '--max-time',
-      '45',
-      '-A',
-      'RarefinKnowledge/2.0 (https://github.com/ashaka2503-crypto/Rarefin)',
-      'https://query.wikidata.org/sparql',
-      '-H',
-      'Accept: text/tab-separated-values',
-      '--data-urlencode',
-      'query=' + query,
-    ],
-    { encoding: 'utf8', maxBuffer: 4000000 },
-  );
-  if (
-    !data.startsWith('?item\t?name\t?n\t?article\n') ||
-    (!data.endsWith('>\n') && data.split('\n').length !== 2) ||
-    data.includes('Exception\n')
-  )
-    throw Error('Incomplete response');
+  const load = () => {
+    const data = request(
+      [
+        '-fsSG',
+        '--compressed',
+        '--max-time',
+        '45',
+        '-A',
+        'RarefinKnowledge/2.0 (https://github.com/ashaka2503-crypto/Rarefin)',
+        'https://query.wikidata.org/sparql',
+        '-H',
+        'Accept: text/tab-separated-values',
+        '--data-urlencode',
+        'query=' + query,
+      ],
+      { encoding: 'utf8', maxBuffer: 4000000 },
+    );
+    if (
+      !data.startsWith('?item\t?name\t?n\t?article\n') ||
+      (!data.endsWith('>\n') && data.split('\n').length !== 2) ||
+      data.includes('Exception\n')
+    )
+      throw Error('Incomplete response');
+    return data;
+  };
+  if (cache) return cache.page(key, query, load);
+  const data = load();
   mkdirSync('work/discover', { recursive: true });
   writeFileSync('work/discover/' + fileKey(key) + '.tsv', data);
   return data;

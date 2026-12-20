@@ -1,5 +1,6 @@
+import { overflow } from './overflow.mjs';
 import { Buffer } from 'node:buffer';
-import { execFileSync } from 'node:child_process';
+import { request } from './research-request.mjs';
 import { existsSync, readFileSync, writeFileSync, renameSync, mkdirSync } from 'node:fs';
 import {
   domains,
@@ -54,8 +55,7 @@ function candidates() {
   if (existsSync(path) && existsSync(stamp) && Date.now() - Number(read(stamp)) < 86400000)
     return discoverGenres(read(path));
   try {
-    const text = execFileSync(
-      'curl',
+    const text = request(
       [
         '-fsSG',
         '--compressed',
@@ -142,7 +142,7 @@ if (import.meta.main) {
   source.genre = genre.name;
   researchSources.set(id, source);
   let advance;
-  const rows = verify(id, true, 4, (fn) => {
+  const rows = verify(id, true, 8, (fn) => {
     advance = fn;
   });
   const data = existsSync(path) ? parseGenres(read(path)) : [];
@@ -151,8 +151,24 @@ if (import.meta.main) {
     state.retry[genre.domain] = id;
     save(cursor, JSON.stringify(state));
   }
-  const raw = publishGenre(data, genre, rows);
+  let raw;
+  try {
+    raw = publishGenre(data, genre, rows);
+  } catch (error) {
+    if (
+      (error.message !== 'Genre catalog full' && error.message !== 'Unexpected genre file') ||
+      !data.some((g) => genreId(g) === id)
+    )
+      throw error;
+  }
   if (raw) save(path, raw);
+  const published = (raw ? parseGenres(raw) : data).find((x) => genreId(x) === id);
+  if (published)
+    overflow(
+      id,
+      published.rows.map(([, label]) => label),
+      rows,
+    );
   if (raw || data.some((g) => genreId(g) === id)) advance?.();
   console.log(
     list.length,

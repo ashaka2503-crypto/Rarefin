@@ -1,4 +1,5 @@
-import { execFileSync } from 'node:child_process';
+import { overflow } from './overflow.mjs';
+import { request } from './research-request.mjs';
 import { existsSync, readFileSync, writeFileSync, renameSync, mkdirSync } from 'node:fs';
 import { Buffer } from 'node:buffer';
 import { fields } from './field-sources.mjs';
@@ -66,8 +67,7 @@ function candidates() {
   if (existsSync(path) && existsSync(stamp) && Date.now() - Number(read(stamp)) < 86400000)
     return discoverFields(read(path));
   try {
-    const text = execFileSync(
-      'curl',
+    const text = request(
       [
         '-fsSG',
         '--compressed',
@@ -142,7 +142,7 @@ if (import.meta.main) {
     try {
       researchSources.set(id, source);
       let advance;
-      const rows = verify(id, true, 4, (fn) => {
+      const rows = verify(id, true, 8, (fn) => {
         advance = fn;
       });
       if (id.startsWith('auto/types/')) {
@@ -151,8 +151,15 @@ if (import.meta.main) {
         save(cursor, JSON.stringify(state));
       }
       const data = existsSync(file) ? new Map(JSON.parse(read(file)).data) : new Map();
-      const raw = addField(data, id, rows);
+      let raw;
+      try {
+        raw = addField(data, id, rows);
+      } catch (error) {
+        if (error.message !== 'Field feed full' || !data.has(id)) throw error;
+      }
       if (raw) save(file, raw);
+      const published = (raw ? new Map(JSON.parse(raw).data) : data).get(id);
+      if (published) overflow(id, published.join('\t').split('\t'), rows);
       advance?.();
       console.log(id, rows.length, raw ? 'published' : 'unchanged');
     } catch (e) {

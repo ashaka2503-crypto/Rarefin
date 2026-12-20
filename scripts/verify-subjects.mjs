@@ -1,5 +1,6 @@
+import { openCache } from './research-cache.mjs';
 import { createHash } from 'node:crypto';
-import { execFileSync } from 'node:child_process';
+import { request } from './research-request.mjs';
 import { mkdirSync, existsSync, readFileSync, writeFileSync, renameSync } from 'node:fs';
 import { clean } from './clean-label.mjs';
 import { titleKey } from '../src/knowledge/titleKey.ts';
@@ -82,8 +83,7 @@ export function corroborates(key, row, page) {
   );
 }
 function articles(rows) {
-  const raw = execFileSync(
-    'curl',
+  const raw = request(
     [
       '-fsSG',
       '--compressed',
@@ -102,6 +102,10 @@ function articles(rows) {
       'explaintext=1',
       '--data-urlencode',
       'exlimit=20',
+      '--data-urlencode',
+      'exchars=500',
+      '--data-urlencode',
+      'maxlag=5',
       '--data-urlencode',
       'format=json',
       '--data-urlencode',
@@ -131,36 +135,52 @@ export function verify(key, refresh = false, batches = 4, afterPage = () => {}) 
   const cursor = state + '.offset.json';
   const offset =
     refresh && researchSources.has(key) && existsSync(cursor) ? Number(readFileSync(cursor)) : 0;
-  const text = refresh ? discover(key, offset) : readFileSync(path + '.tsv', 'utf8');
-  const rows = candidates(text);
-  const file = state + '.json';
-  const old = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : {};
-  const due = rows
-    .filter((r) => !matches(old[r.qid], r) || Date.now() - old[r.qid].at > 30 * 86400000)
-    .sort((a, b) => (old[a.qid]?.at ?? 0) - (old[b.qid]?.at ?? 0));
-  for (let k = 0; k < Math.min(due.length, 20 * batches); k += 20) {
-    if (k) Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 6500);
-    const group = due.slice(k, k + 20),
-      pages = articles(group);
-    for (const row of group) {
-      const page = pages.find((p) => p.title === row.title);
-      const accepted = Boolean(page?.extract && corroborates(key, row, page));
-      old[row.qid] = { digest: fingerprint(row), at: Date.now(), accepted };
+  const cache = refresh ? openCache() : undefined;
+  try {
+    const text = refresh ? discover(key, offset, cache) : readFileSync(path + '.tsv', 'utf8');
+    const rows = candidates(text);
+    const file = state + '.json';
+    const scope = JSON.stringify([
+      key,
+      String(researchSources.get(key)?.rule ?? rules[key]),
+      researchSources.get(key)?.genre,
+    ]);
+    const old = cache
+      ? cache.read(scope, rows)
+      : existsSync(file)
+        ? JSON.parse(readFileSync(file, 'utf8'))
+        : {};
+    const due = rows
+      .filter((r) => !matches(old[r.qid], r) || Date.now() - old[r.qid].at > 30 * 86400000)
+      .sort((a, b) => (old[a.qid]?.at ?? 0) - (old[b.qid]?.at ?? 0));
+    for (let k = 0; k < Math.min(due.length, 20 * batches); k += 20) {
+      const group = due.slice(k, k + 20),
+        pages = articles(group);
+      for (const row of group) {
+        const page = pages.find((p) => p.title === row.title);
+        const accepted = Boolean(page?.extract && corroborates(key, row, page));
+        old[row.qid] = { digest: fingerprint(row), at: Date.now(), accepted };
+      }
+      if (cache) cache.save(scope, group, old);
+      else {
+        writeFileSync(file + '.tmp', JSON.stringify(old));
+        renameSync(file + '.tmp', file);
+      }
     }
-    writeFileSync(file + '.tmp', JSON.stringify(old));
-    renameSync(file + '.tmp', file);
+    const checkedPage = key.startsWith('auto/') && rows.every((r) => matches(old[r.qid], r));
+    if (refresh && researchSources.has(key) && (checkedPage || due.length <= 20 * batches)) {
+      afterPage(() => {
+        writeFileSync(
+          cursor + '.tmp',
+          String(text.trimEnd().split('\n').length === 201 ? offset + 200 : 0),
+        );
+        renameSync(cursor + '.tmp', cursor);
+      });
+    }
+    return rows.filter((r) => eligible(r.name) && old[r.qid]?.accepted && matches(old[r.qid], r));
+  } finally {
+    cache?.close();
   }
-  const checkedPage = key.startsWith('auto/') && rows.every((r) => matches(old[r.qid], r));
-  if (refresh && researchSources.has(key) && (checkedPage || due.length <= 20 * batches)) {
-    afterPage(() => {
-      writeFileSync(
-        cursor + '.tmp',
-        String(text.trimEnd().split('\n').length === 201 ? offset + 200 : 0),
-      );
-      renameSync(cursor + '.tmp', cursor);
-    });
-  }
-  return rows.filter((r) => eligible(r.name) && old[r.qid]?.accepted && matches(old[r.qid], r));
 }
 if (import.meta.main)
   for (const key of process.argv.slice(2)) {

@@ -21,6 +21,7 @@ jobs:
           path: work/discover/checks
           key: checked-v23-${{ github.run_id }}
           restore-keys: checked-v23-
+      - run: echo "STARTED=$(date +%s)" >> "$GITHUB_ENV"
       - name: Check one subject and retain the last good feed
         run: node scripts/publish-subjects.mjs
       - name: Check one subject per research category
@@ -32,10 +33,19 @@ jobs:
       - name: Discover subject classes and check two rotating fields
         if: always() && !cancelled()
         run: node scripts/auto-fields.mjs
+      - name: Use spare time for a second research pass
+        if: success()
+        timeout-minutes: 10
+        run: |
+          if [ $(( $(date +%s) - STARTED )) -ge 480 ]; then exit 0; fi
+          for script in expand-research auto-genres auto-fields publish-subjects; do
+            if [ $(( $(date +%s) - STARTED )) -ge 850 ]; then break; fi
+            node "scripts/$script.mjs"
+          done
       - name: Validate and persist progress even when one source fails
         if: always() && !cancelled()
         run: |
-          node check.mjs
+          node check.mjs --index
           git add -- work/feed/*.json work/discover/next.json work/discover/round.json
           if test -f work/discover/fields.json; then git add -- work/discover/fields.json; fi
           if test -f work/discover/planner.json; then git add -- work/discover/planner.json; fi
