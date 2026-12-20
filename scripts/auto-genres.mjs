@@ -1,3 +1,4 @@
+import { recordCheck, failureKind } from './research-health.mjs';
 import { overflow } from './overflow.mjs';
 import { Buffer } from 'node:buffer';
 import { request } from './research-request.mjs';
@@ -75,8 +76,10 @@ function candidates() {
     if (!domains.every((d) => list.some((g) => g.domain === d))) throw Error('Incomplete catalog');
     save(path, text);
     save(stamp, String(Date.now()));
+    recordCheck('catalog/genres', 'ok');
     return list;
   } catch (e) {
+    recordCheck('catalog/genres', failureKind(e));
     if (existsSync(path)) return discoverGenres(read(path));
     throw e;
   }

@@ -18,7 +18,7 @@ export const ids = {
 };
 const people = new Set(['magic', 'pirates', 'comedy', 'wrestling', 'guitar']);
 export const fileKey = (key) => key.replaceAll('/', '-');
-export function discover(key, offset = 0, cache) {
+export function discover(key, offset = 0, cache, onFetch = () => {}) {
   const source = researchSources.get(key);
   if (!Number.isSafeInteger(offset) || offset < 0) throw Error('Bad offset');
   if (!source && !Object.hasOwn(ids, key)) throw Error('Unknown source');
@@ -72,6 +72,7 @@ export function discover(key, offset = 0, cache) {
       data.includes('Exception\n')
     )
       throw Error('Incomplete response');
+    onFetch();
     return data;
   };
   if (cache) return cache.page(key, query, load);

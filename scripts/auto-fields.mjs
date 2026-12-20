@@ -1,3 +1,4 @@
+import { recordCheck, failureKind } from './research-health.mjs';
 import { overflow } from './overflow.mjs';
 import { request } from './research-request.mjs';
 import { existsSync, readFileSync, writeFileSync, renameSync, mkdirSync } from 'node:fs';
@@ -87,8 +88,10 @@ function candidates() {
     if (list.length < 10) throw Error('Incomplete type catalog');
     save(path, text);
     save(stamp, String(Date.now()));
+    recordCheck('catalog/fields', 'ok');
     return list;
   } catch (e) {
+    recordCheck('catalog/fields', failureKind(e));
     if (existsSync(path)) return discoverFields(read(path));
     throw e;
   }
@@ -134,9 +137,10 @@ if (import.meta.main) {
     tasks.push({ ...next, retry });
     save(cursor, JSON.stringify(state));
   } catch (e) {
+    if (!e.status && e.code !== 'BACKOFF') process.exitCode = 1;
     console.error('Held type discovery', e.message.slice(0, 100));
-    process.exitCode = 1;
   }
+  let completed = 0;
   for (const source of tasks) {
     const { id } = source;
     try {
@@ -161,10 +165,12 @@ if (import.meta.main) {
       const published = (raw ? new Map(JSON.parse(raw).data) : data).get(id);
       if (published) overflow(id, published.join('\t').split('\t'), rows);
       advance?.();
+      completed++;
       console.log(id, rows.length, raw ? 'published' : 'unchanged');
     } catch (e) {
       console.error('Held field', id, e.message.slice(0, 100));
-      process.exitCode = 1;
+      if (!e.status && e.code !== 'BACKOFF') process.exitCode = 1;
     }
   }
+  if (!completed) throw Error('All field checks failed');
 }

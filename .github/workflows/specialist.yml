@@ -1,6 +1,13 @@
 name: Weekly specialist catalog updates
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/specialist.yml'
+      - 'scripts/specialist-sources.py'
+      - 'scripts/specialist-feed.mjs'
+      - 'scripts/refresh-specialists.mjs'
   schedule:
     - cron: '7 9 * * 2'
 permissions:
@@ -17,15 +24,14 @@ jobs:
         with:
           node-version: '24'
       - name: Extract and validate public reference catalogs
-        run: |
-          mkdir -p work/special
-          python3 scripts/specialist-sources.py --refresh --download > work/special/fresh
-          node scripts/specialist-feed.mjs
+        run: node scripts/refresh-specialists.mjs
       - name: Publish validated changes
         run: |
-          git add -- work/special-feed/*.json
+          git add -- work/special-feed/*.json work/discover/health.json
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Refresh casual specialist packs"
           git push origin HEAD:main
+      - name: Report incomplete refresh
+        run: test ! -f work/special/incomplete

@@ -14,8 +14,21 @@ import {
   packLimit,
 } from '../src/knowledge/packCodec.ts';
 
+const source = process.argv.includes('--source')
+  ? process.argv[process.argv.indexOf('--source') + 1]
+  : null;
+function owner(id) {
+  if (id === 'auto/fields/airports') return 'airports.csv';
+  if (id === 'lex/bird') return 'birds.zip';
+  return id.startsWith('lex/') ? 'itis.zip' : 'gnis.zip';
+}
+if (
+  source !== null &&
+  (!subjects.some((id) => owner(id) === source) || process.argv.includes('--baseline'))
+)
+  throw Error('Invalid refresh source');
 const initial = process.argv.includes('--baseline');
-const out = 'work/special-feed';
+const out = source ? 'work/special/stage' : 'work/special-feed';
 mkdirSync(out, { recursive: true });
 const base = out + '/baseline.gz';
 const hash = (s) => createHash('sha256').update(s).digest('hex').slice(0, 24);
@@ -29,7 +42,7 @@ const tables = subjects.map(() => new Map());
 const safe = (n) => clean(n) && validName(n) && titleKey(n).length >= 3;
 for (const [id, label, ...aliases] of records) {
   const i = ids.get(id);
-  if (i === undefined) throw Error('Unexpected scope');
+  if (i === undefined || (source && owner(id) !== source)) throw Error('Unexpected scope');
   counts[i]++;
   if (!safe(label) || label === 'dolphin') continue;
   const table = tables[i];
@@ -51,9 +64,10 @@ if (initial) {
   const previous = existsSync(manifest)
     ? JSON.parse(readFileSync(manifest))
     : { revision: 0, packs: {} };
-  const packs = {};
+  const packs = { ...previous.packs };
   const staged = [];
   for (const [i, table] of tables.entries()) {
+    if (source && owner(subjects[i]) !== source) continue;
     if (counts[i] < expected[i] * 0.95 || counts[i] > expected[i] * 1.25)
       throw Error('Unexpected source size ' + subjects[i]);
     const parts = [new Map(), new Map(), new Map(), new Map()];

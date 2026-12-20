@@ -40,12 +40,18 @@ jobs:
           if [ $(( $(date +%s) - STARTED )) -ge 480 ]; then exit 0; fi
           for script in expand-research auto-genres auto-fields publish-subjects; do
             if [ $(( $(date +%s) - STARTED )) -ge 850 ]; then break; fi
-            node "scripts/$script.mjs"
+            node "scripts/$script.mjs" || failed=1
           done
+          exit ${failed:-0}
       - name: Validate and persist progress even when one source fails
         if: always() && !cancelled()
         run: |
           node check.mjs --index
+          for host in query.wikidata.org en.wikipedia.org; do
+            file="work/discover/pause-$host"
+            if test -f "$file"; then git add -- "$file"; fi
+          done
+          if test -f work/discover/health.json; then git add -- work/discover/health.json; fi
           git add -- work/feed/*.json work/discover/next.json work/discover/round.json
           if test -f work/discover/fields.json; then git add -- work/discover/fields.json; fi
           if test -f work/discover/planner.json; then git add -- work/discover/planner.json; fi

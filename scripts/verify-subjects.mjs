@@ -1,3 +1,4 @@
+import { recordCheck, failureKind } from './research-health.mjs';
 import { openCache } from './research-cache.mjs';
 import { createHash } from 'node:crypto';
 import { request } from './research-request.mjs';
@@ -137,7 +138,12 @@ export function verify(key, refresh = false, batches = 4, afterPage = () => {}) 
     refresh && researchSources.has(key) && existsSync(cursor) ? Number(readFileSync(cursor)) : 0;
   const cache = refresh ? openCache() : undefined;
   try {
-    const text = refresh ? discover(key, offset, cache) : readFileSync(path + '.tsv', 'utf8');
+    let fetched = false;
+    const text = refresh
+      ? discover(key, offset, cache, () => {
+          fetched = true;
+        })
+      : readFileSync(path + '.tsv', 'utf8');
     const rows = candidates(text);
     const file = state + '.json';
     const scope = JSON.stringify([
@@ -177,7 +183,11 @@ export function verify(key, refresh = false, batches = 4, afterPage = () => {}) 
         renameSync(cursor + '.tmp', cursor);
       });
     }
+    if (fetched) recordCheck(key, 'ok');
     return rows.filter((r) => eligible(r.name) && old[r.qid]?.accepted && matches(old[r.qid], r));
+  } catch (error) {
+    if (refresh) recordCheck(key, failureKind(error));
+    throw error;
   } finally {
     cache?.close();
   }
