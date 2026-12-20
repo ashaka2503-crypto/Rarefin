@@ -56,15 +56,15 @@ export function decode(raw: string, part: number) {
   if (!Array.isArray(data) || data.length !== 2 || !data.every((x) => typeof x === 'string'))
     throw Error('Invalid header');
   if (data[0] === '' && data[1] === '') return new Map<string, string>();
-  const labels: string[] = data[0].split('\t');
+  const labels: string[] = data[0]!.split('\t');
   if (!labels.every(validName)) throw Error('Invalid names');
   const entries = new Map<string, string>();
   let last = '';
-  for (const row of data[1].split('\t')) {
-    const prefix = parseInt(row[0], 36);
+  for (const row of data[1]!.split('\t')) {
+    const prefix = parseInt(row[0]!, 36);
     const [tail, offset, ...extra] = row.slice(1).split('|');
     const key = last.slice(0, prefix) + tail;
-    const label = labels[parseInt(offset, 36)];
+    const label = labels[parseInt(offset??"", 36)];
     if (
       !Number.isInteger(prefix) ||
       prefix > last.length ||
