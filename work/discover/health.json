@@ -1,0 +1,26 @@
+{
+  "specialist/birds.zip": {
+    "status": "ok",
+    "checkedAt": "2026-12-20T18:27:33.431Z",
+    "lastSuccess": "2026-12-20T18:27:33.431Z",
+    "failures": 0
+  },
+  "specialist/airports.csv": {
+    "status": "ok",
+    "checkedAt": "2026-12-20T18:27:34.018Z",
+    "lastSuccess": "2026-12-20T18:27:34.018Z",
+    "failures": 0
+  },
+  "specialist/gnis.zip": {
+    "status": "ok",
+    "checkedAt": "2026-12-20T18:27:40.002Z",
+    "lastSuccess": "2026-12-20T18:27:40.002Z",
+    "failures": 0
+  },
+  "specialist/itis.zip": {
+    "status": "ok",
+    "checkedAt": "2026-12-20T18:29:33.102Z",
+    "lastSuccess": "2026-12-20T18:29:33.102Z",
+    "failures": 0
+  }
+}
