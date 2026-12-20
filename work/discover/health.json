@@ -484,5 +484,71 @@
     "checkedAt": "2026-12-20T22:06:26.113Z",
     "lastSuccess": "2026-12-20T22:06:26.113Z",
     "failures": 0
+  },
+  "guitar": {
+    "status": "timeout",
+    "checkedAt": "2026-12-20T23:00:07.784Z",
+    "lastSuccess": null,
+    "failures": 1
+  },
+  "research/animation": {
+    "status": "ok",
+    "checkedAt": "2026-12-20T23:00:54.638Z",
+    "lastSuccess": "2026-12-20T23:00:54.638Z",
+    "failures": 0
+  },
+  "topic/skyscrapers": {
+    "status": "timeout",
+    "checkedAt": "2026-12-20T23:01:40.558Z",
+    "lastSuccess": null,
+    "failures": 1
+  },
+  "gen/games/7139a72c77d05ab4": {
+    "status": "ok",
+    "checkedAt": "2026-12-20T23:01:45.758Z",
+    "lastSuccess": "2026-12-20T23:01:45.758Z",
+    "failures": 0
+  },
+  "gen/movies/c60bbe98e587bd4a": {
+    "status": "ok",
+    "checkedAt": "2026-12-20T23:02:24.984Z",
+    "lastSuccess": "2026-12-20T23:02:24.984Z",
+    "failures": 0
+  },
+  "gen/bands/c2c550169af09805": {
+    "status": "ok",
+    "checkedAt": "2026-12-20T23:02:43.417Z",
+    "lastSuccess": "2026-12-20T23:02:43.417Z",
+    "failures": 0
+  },
+  "gen/cartoons/b46a84dc67cf7629": {
+    "status": "ok",
+    "checkedAt": "2026-12-20T23:02:53.277Z",
+    "lastSuccess": "2026-12-20T23:02:53.277Z",
+    "failures": 0
+  },
+  "auto/bands/Q316930": {
+    "status": "ok",
+    "checkedAt": "2026-12-20T23:03:42.169Z",
+    "lastSuccess": "2026-12-20T23:03:42.169Z",
+    "failures": 0
+  },
+  "auto/fields/ships": {
+    "status": "ok",
+    "checkedAt": "2026-12-20T23:04:24.097Z",
+    "lastSuccess": "2026-12-20T23:04:24.097Z",
+    "failures": 0
+  },
+  "expand/sauces": {
+    "status": "ok",
+    "checkedAt": "2026-12-20T23:04:39.638Z",
+    "lastSuccess": "2026-12-20T23:04:39.638Z",
+    "failures": 0
+  },
+  "auto/types/Q153562/opera-house": {
+    "status": "ok",
+    "checkedAt": "2026-12-20T23:04:59.236Z",
+    "lastSuccess": "2026-12-20T23:04:59.236Z",
+    "failures": 0
   }
 }
