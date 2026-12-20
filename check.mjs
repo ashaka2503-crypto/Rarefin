@@ -1,9 +1,17 @@
+import { parseFields } from './src/knowledge/fieldRules.ts';
+import { fieldIds } from './src/knowledge/fieldQuestions.ts';
+import { fields } from './scripts/field-sources.mjs';
 import { parseGenres } from './src/knowledge/genreDiscovery.ts';
 import { manifest } from './scripts/expand-research.mjs';
 import { existsSync, readFileSync } from 'node:fs';
 import { parseSubjects } from './src/knowledge/discovery.ts';
 import { update } from './scripts/publish-subjects.mjs';
 import assert from 'node:assert/strict';
+assert.deepEqual(new Set(fields.keys()), new Set(fieldIds.keys()));
+if (existsSync('work/feed/fields.json')) {
+  const pack = parseFields(readFileSync('work/feed/fields.json', 'utf8'), new Set(fieldIds.values()));
+  console.log('Verified fields', pack.size);
+}
 const raw = readFileSync('work/feed/subjects.json', 'utf8');
 parseSubjects(raw);
 const entries = new Map(JSON.parse(raw).data);

@@ -29,11 +29,15 @@ jobs:
       - name: Discover and verify a new casual genre
         if: always() && !cancelled()
         run: node scripts/auto-genres.mjs
+      - name: Discover subject classes and check two rotating fields
+        if: always() && !cancelled()
+        run: node scripts/auto-fields.mjs
       - name: Validate and persist progress even when one source fails
         if: always() && !cancelled()
         run: |
           node check.mjs
           git add -- work/feed/*.json work/discover/next.json work/discover/round.json
+          if test -f work/discover/fields.json; then git add -- work/discover/fields.json; fi
           if test -f work/discover/planner.json; then git add -- work/discover/planner.json; fi
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"

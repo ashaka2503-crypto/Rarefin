@@ -1,1 +1,1 @@
-Rarefin casual subject feed. Twice-hourly scheduled checks of Wikidata CC0 labels against linked English Wikipedia article introductions. Discovers new genres and verifies casual membership before publication. No player input. Run node check.mjs to validate.
+Rarefin casual subject feed. Twice-hourly scheduled checks of Wikidata CC0 labels against linked English Wikipedia article introductions. Discovers new subject classes and genres and verifies casual membership before publication. No player input. Run node check.mjs to validate.
