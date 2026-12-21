@@ -25,8 +25,8 @@
   },
   "magic": {
     "status": "ok",
-    "checkedAt": "2026-12-20T19:05:13.967Z",
-    "lastSuccess": "2026-12-20T19:05:13.967Z",
+    "checkedAt": "2026-12-21T03:09:33.792Z",
+    "lastSuccess": "2026-12-21T03:09:33.792Z",
     "failures": 0
   },
   "world/painters": {
@@ -36,10 +36,10 @@
     "failures": 0
   },
   "world/rivers": {
-    "status": "ok",
-    "checkedAt": "2026-12-20T19:06:09.634Z",
+    "status": "paused",
+    "checkedAt": "2026-12-21T03:12:20.844Z",
     "lastSuccess": "2026-12-20T19:06:09.634Z",
-    "failures": 0
+    "failures": 1
   },
   "gen/games/50ddfe7e1ce1c4a0": {
     "status": "ok",
@@ -150,10 +150,10 @@
     "failures": 0
   },
   "parks": {
-    "status": "ok",
-    "checkedAt": "2026-12-20T19:09:04.085Z",
+    "status": "paused",
+    "checkedAt": "2026-12-21T03:12:21.198Z",
     "lastSuccess": "2026-12-20T19:09:04.085Z",
-    "failures": 0
+    "failures": 1
   },
   "deserts": {
     "status": "ok",
@@ -252,10 +252,10 @@
     "failures": 0
   },
   "gen/cartoons/cb99da80fd9d1b97": {
-    "status": "ok",
-    "checkedAt": "2026-12-20T19:56:54.581Z",
+    "status": "request-failed",
+    "checkedAt": "2026-12-21T03:11:51.294Z",
     "lastSuccess": "2026-12-20T19:56:54.581Z",
-    "failures": 0
+    "failures": 1
   },
   "auto/bands/Q203775": {
     "status": "ok",
@@ -324,10 +324,10 @@
     "failures": 0
   },
   "gen/cartoons/ed4b49b1cb22d222": {
-    "status": "ok",
-    "checkedAt": "2026-12-20T21:11:55.519Z",
+    "status": "paused",
+    "checkedAt": "2026-12-21T03:12:20.850Z",
     "lastSuccess": "2026-12-20T21:11:55.519Z",
-    "failures": 0
+    "failures": 1
   },
   "auto/cartoons/Q652256": {
     "status": "ok",
@@ -715,8 +715,8 @@
   },
   "catalog/fields": {
     "status": "ok",
-    "checkedAt": "2026-12-21T01:51:55.820Z",
-    "lastSuccess": "2026-12-21T01:51:55.820Z",
+    "checkedAt": "2026-12-21T03:12:16.562Z",
+    "lastSuccess": "2026-12-21T03:12:16.562Z",
     "failures": 0
   },
   "topic/thinkers": {
@@ -794,6 +794,108 @@
   "falls": {
     "status": "paused",
     "checkedAt": "2026-12-21T01:52:42.289Z",
+    "lastSuccess": null,
+    "failures": 1
+  },
+  "world/actors": {
+    "status": "timeout",
+    "checkedAt": "2026-12-21T03:10:19.638Z",
+    "lastSuccess": null,
+    "failures": 1
+  },
+  "world/lakes": {
+    "status": "timeout",
+    "checkedAt": "2026-12-21T03:11:04.655Z",
+    "lastSuccess": null,
+    "failures": 1
+  },
+  "gen/games/27e8ba7506c9e27b": {
+    "status": "ok",
+    "checkedAt": "2026-12-21T03:11:34.716Z",
+    "lastSuccess": "2026-12-21T03:11:34.716Z",
+    "failures": 0
+  },
+  "gen/movies/874793f6eb2eb8e0": {
+    "status": "ok",
+    "checkedAt": "2026-12-21T03:11:40.454Z",
+    "lastSuccess": "2026-12-21T03:11:40.454Z",
+    "failures": 0
+  },
+  "gen/bands/b776db69cbc2d2cf": {
+    "status": "ok",
+    "checkedAt": "2026-12-21T03:11:51.023Z",
+    "lastSuccess": "2026-12-21T03:11:51.023Z",
+    "failures": 0
+  },
+  "auto/cartoons/Q459435": {
+    "status": "ok",
+    "checkedAt": "2026-12-21T03:12:02.127Z",
+    "lastSuccess": "2026-12-21T03:12:02.127Z",
+    "failures": 0
+  },
+  "auto/fields/newspapers": {
+    "status": "ok",
+    "checkedAt": "2026-12-21T03:12:20.324Z",
+    "lastSuccess": "2026-12-21T03:12:20.324Z",
+    "failures": 0
+  },
+  "expand/inventors": {
+    "status": "paused",
+    "checkedAt": "2026-12-21T03:12:20.719Z",
+    "lastSuccess": null,
+    "failures": 1
+  },
+  "auto/types/Q13582652/civil-engineer": {
+    "status": "paused",
+    "checkedAt": "2026-12-21T03:12:20.721Z",
+    "lastSuccess": null,
+    "failures": 1
+  },
+  "world/scientists": {
+    "status": "paused",
+    "checkedAt": "2026-12-21T03:12:20.840Z",
+    "lastSuccess": null,
+    "failures": 1
+  },
+  "gen/games/1287657e8f18ff91": {
+    "status": "paused",
+    "checkedAt": "2026-12-21T03:12:20.845Z",
+    "lastSuccess": null,
+    "failures": 1
+  },
+  "gen/movies/a4e1ce14c04ddea9": {
+    "status": "paused",
+    "checkedAt": "2026-12-21T03:12:20.847Z",
+    "lastSuccess": null,
+    "failures": 1
+  },
+  "gen/bands/87cdc0e423971329": {
+    "status": "paused",
+    "checkedAt": "2026-12-21T03:12:20.848Z",
+    "lastSuccess": null,
+    "failures": 1
+  },
+  "auto/games/Q15613992": {
+    "status": "paused",
+    "checkedAt": "2026-12-21T03:12:20.958Z",
+    "lastSuccess": null,
+    "failures": 1
+  },
+  "topic/tennis": {
+    "status": "paused",
+    "checkedAt": "2026-12-21T03:12:21.071Z",
+    "lastSuccess": null,
+    "failures": 1
+  },
+  "expand/drummers": {
+    "status": "paused",
+    "checkedAt": "2026-12-21T03:12:21.074Z",
+    "lastSuccess": null,
+    "failures": 1
+  },
+  "auto/types/Q7888586/chemical-engineer": {
+    "status": "paused",
+    "checkedAt": "2026-12-21T03:12:21.076Z",
     "lastSuccess": null,
     "failures": 1
   }
