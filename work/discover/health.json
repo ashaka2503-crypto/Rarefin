@@ -354,10 +354,10 @@
     "failures": 0
   },
   "research/scores": {
-    "status": "ok",
-    "checkedAt": "2026-12-21T08:12:46.644Z",
+    "status": "timeout",
+    "checkedAt": "2026-12-21T16:30:08.217Z",
     "lastSuccess": "2026-12-21T08:12:46.644Z",
-    "failures": 0
+    "failures": 1
   },
   "topic/airlines": {
     "status": "ok",
@@ -402,10 +402,10 @@
     "failures": 0
   },
   "auto/fields/engineers": {
-    "status": "ok",
-    "checkedAt": "2026-12-21T08:14:14.707Z",
+    "status": "paused",
+    "checkedAt": "2026-12-21T16:30:17.127Z",
     "lastSuccess": "2026-12-21T08:14:14.707Z",
-    "failures": 0
+    "failures": 1
   },
   "auto/types/Q2920963/stew": {
     "status": "ok",
@@ -456,10 +456,10 @@
     "failures": 1
   },
   "gen/cartoons/113832e869c6cb1d": {
-    "status": "ok",
-    "checkedAt": "2026-12-21T11:32:41.965Z",
+    "status": "paused",
+    "checkedAt": "2026-12-21T16:30:16.934Z",
     "lastSuccess": "2026-12-21T11:32:41.965Z",
-    "failures": 0
+    "failures": 1
   },
   "auto/movies/Q21858363": {
     "status": "timeout",
@@ -499,8 +499,8 @@
   },
   "topic/skyscrapers": {
     "status": "ok",
-    "checkedAt": "2026-12-21T09:22:53.440Z",
-    "lastSuccess": "2026-12-21T09:22:53.440Z",
+    "checkedAt": "2026-12-21T16:30:15.993Z",
+    "lastSuccess": "2026-12-21T16:30:15.993Z",
     "failures": 0
   },
   "gen/games/7139a72c77d05ab4": {
@@ -606,10 +606,10 @@
     "failures": 0
   },
   "auto/fields/battles": {
-    "status": "ok",
-    "checkedAt": "2026-12-20T23:56:47.547Z",
+    "status": "paused",
+    "checkedAt": "2026-12-21T16:30:17.123Z",
     "lastSuccess": "2026-12-20T23:56:47.547Z",
-    "failures": 0
+    "failures": 1
   },
   "auto/types/Q128124/audio-engineer": {
     "status": "ok",
@@ -667,8 +667,8 @@
   },
   "soup": {
     "status": "ok",
-    "checkedAt": "2026-12-21T09:25:15.890Z",
-    "lastSuccess": "2026-12-21T09:25:15.890Z",
+    "checkedAt": "2026-12-21T16:29:22.436Z",
+    "lastSuccess": "2026-12-21T16:29:22.436Z",
     "failures": 0
   },
   "hats": {
@@ -1512,9 +1512,33 @@
     "failures": 0
   },
   "auto/types/Q639669/musician": {
-    "status": "ok",
-    "checkedAt": "2026-12-21T15:35:01.403Z",
+    "status": "paused",
+    "checkedAt": "2026-12-21T16:30:17.128Z",
     "lastSuccess": "2026-12-21T15:35:01.403Z",
-    "failures": 0
+    "failures": 1
+  },
+  "gen/games/d9b5d3db67fb7fb2": {
+    "status": "paused",
+    "checkedAt": "2026-12-21T16:30:16.930Z",
+    "lastSuccess": null,
+    "failures": 1
+  },
+  "gen/movies/60b4ac8284508937": {
+    "status": "paused",
+    "checkedAt": "2026-12-21T16:30:16.932Z",
+    "lastSuccess": null,
+    "failures": 1
+  },
+  "gen/bands/48d3c42288538864": {
+    "status": "paused",
+    "checkedAt": "2026-12-21T16:30:16.933Z",
+    "lastSuccess": null,
+    "failures": 1
+  },
+  "auto/games/Q4011394": {
+    "status": "paused",
+    "checkedAt": "2026-12-21T16:30:17.021Z",
+    "lastSuccess": null,
+    "failures": 1
   }
 }
