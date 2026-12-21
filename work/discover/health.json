@@ -30,10 +30,10 @@
     "failures": 0
   },
   "world/painters": {
-    "status": "ok",
-    "checkedAt": "2026-12-20T19:05:47.062Z",
+    "status": "timeout",
+    "checkedAt": "2026-12-21T04:16:54.590Z",
     "lastSuccess": "2026-12-20T19:05:47.062Z",
-    "failures": 0
+    "failures": 1
   },
   "world/rivers": {
     "status": "paused",
@@ -96,10 +96,10 @@
     "failures": 0
   },
   "mountains": {
-    "status": "ok",
-    "checkedAt": "2026-12-20T19:07:56.491Z",
+    "status": "timeout",
+    "checkedAt": "2026-12-21T04:17:39.607Z",
     "lastSuccess": "2026-12-20T19:07:56.491Z",
-    "failures": 0
+    "failures": 1
   },
   "gen/games/68b087ded47e3ab4": {
     "status": "ok",
@@ -157,8 +157,8 @@
   },
   "deserts": {
     "status": "ok",
-    "checkedAt": "2026-12-20T19:52:38.180Z",
-    "lastSuccess": "2026-12-20T19:52:38.180Z",
+    "checkedAt": "2026-12-21T04:16:09.456Z",
+    "lastSuccess": "2026-12-21T04:16:09.456Z",
     "failures": 0
   },
   "topic/astronauts": {
@@ -360,10 +360,10 @@
     "failures": 0
   },
   "topic/airlines": {
-    "status": "ok",
-    "checkedAt": "2026-12-20T21:12:36.670Z",
+    "status": "paused",
+    "checkedAt": "2026-12-21T04:21:45.677Z",
     "lastSuccess": "2026-12-20T21:12:36.670Z",
-    "failures": 0
+    "failures": 1
   },
   "gen/games/ea6aaeccd417247e": {
     "status": "ok",
@@ -384,10 +384,10 @@
     "failures": 0
   },
   "gen/cartoons/0f41b722c63f68dd": {
-    "status": "ok",
-    "checkedAt": "2026-12-20T21:13:00.075Z",
+    "status": "request-failed",
+    "checkedAt": "2026-12-21T04:20:25.714Z",
     "lastSuccess": "2026-12-20T21:13:00.075Z",
-    "failures": 0
+    "failures": 1
   },
   "auto/games/Q4740553": {
     "status": "ok",
@@ -715,8 +715,8 @@
   },
   "catalog/fields": {
     "status": "ok",
-    "checkedAt": "2026-12-21T03:12:16.562Z",
-    "lastSuccess": "2026-12-21T03:12:16.562Z",
+    "checkedAt": "2026-12-21T04:21:45.632Z",
+    "lastSuccess": "2026-12-21T04:21:45.632Z",
     "failures": 0
   },
   "topic/thinkers": {
@@ -896,6 +896,42 @@
   "auto/types/Q7888586/chemical-engineer": {
     "status": "paused",
     "checkedAt": "2026-12-21T03:12:21.076Z",
+    "lastSuccess": null,
+    "failures": 1
+  },
+  "gen/games/42b75aca28b93cb8": {
+    "status": "ok",
+    "checkedAt": "2026-12-21T04:18:20.961Z",
+    "lastSuccess": "2026-12-21T04:18:20.961Z",
+    "failures": 0
+  },
+  "gen/movies/e93a2f21a691eed7": {
+    "status": "ok",
+    "checkedAt": "2026-12-21T04:19:37.988Z",
+    "lastSuccess": "2026-12-21T04:19:37.988Z",
+    "failures": 0
+  },
+  "gen/bands/6a5698a9075c753e": {
+    "status": "timeout",
+    "checkedAt": "2026-12-21T04:20:23.034Z",
+    "lastSuccess": null,
+    "failures": 1
+  },
+  "auto/movies/Q7514732": {
+    "status": "ok",
+    "checkedAt": "2026-12-21T04:21:01.044Z",
+    "lastSuccess": "2026-12-21T04:21:01.044Z",
+    "failures": 0
+  },
+  "auto/fields/restaurants": {
+    "status": "paused",
+    "checkedAt": "2026-12-21T04:21:45.681Z",
+    "lastSuccess": null,
+    "failures": 1
+  },
+  "auto/types/Q18805/naturalist": {
+    "status": "paused",
+    "checkedAt": "2026-12-21T04:21:45.683Z",
     "lastSuccess": null,
     "failures": 1
   }
