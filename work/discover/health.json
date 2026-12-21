@@ -120,10 +120,10 @@
     "failures": 0
   },
   "gen/cartoons/39d6ed87c46c86fd": {
-    "status": "ok",
-    "checkedAt": "2026-12-20T19:08:22.546Z",
+    "status": "request-failed",
+    "checkedAt": "2026-12-21T01:50:47.679Z",
     "lastSuccess": "2026-12-20T19:08:22.546Z",
-    "failures": 0
+    "failures": 1
   },
   "auto/games/Q603481": {
     "status": "ok",
@@ -192,10 +192,10 @@
     "failures": 0
   },
   "gen/cartoons/227081c55a8996a1": {
-    "status": "ok",
-    "checkedAt": "2026-12-20T19:54:42.365Z",
+    "status": "paused",
+    "checkedAt": "2026-12-21T01:52:42.043Z",
     "lastSuccess": "2026-12-20T19:54:42.365Z",
-    "failures": 0
+    "failures": 1
   },
   "auto/movies/Q16909344": {
     "status": "ok",
@@ -670,5 +670,131 @@
     "checkedAt": "2026-12-20T23:58:45.264Z",
     "lastSuccess": "2026-12-20T23:58:45.264Z",
     "failures": 0
+  },
+  "hats": {
+    "status": "ok",
+    "checkedAt": "2026-12-21T01:48:11.266Z",
+    "lastSuccess": "2026-12-21T01:48:11.266Z",
+    "failures": 0
+  },
+  "research/gridiron": {
+    "status": "ok",
+    "checkedAt": "2026-12-21T01:48:44.868Z",
+    "lastSuccess": "2026-12-21T01:48:44.868Z",
+    "failures": 0
+  },
+  "research/museums": {
+    "status": "timeout",
+    "checkedAt": "2026-12-21T01:49:29.905Z",
+    "lastSuccess": null,
+    "failures": 1
+  },
+  "gen/games/545d7eb069e65647": {
+    "status": "ok",
+    "checkedAt": "2026-12-21T01:49:45.270Z",
+    "lastSuccess": "2026-12-21T01:49:45.270Z",
+    "failures": 0
+  },
+  "gen/movies/f2b08931d5606858": {
+    "status": "ok",
+    "checkedAt": "2026-12-21T01:49:58.134Z",
+    "lastSuccess": "2026-12-21T01:49:58.134Z",
+    "failures": 0
+  },
+  "gen/bands/a927d7c4fdcafc9d": {
+    "status": "ok",
+    "checkedAt": "2026-12-21T01:50:11.596Z",
+    "lastSuccess": "2026-12-21T01:50:11.596Z",
+    "failures": 0
+  },
+  "auto/movies/Q48816645": {
+    "status": "ok",
+    "checkedAt": "2026-12-21T01:51:19.251Z",
+    "lastSuccess": "2026-12-21T01:51:19.251Z",
+    "failures": 0
+  },
+  "catalog/fields": {
+    "status": "ok",
+    "checkedAt": "2026-12-21T01:51:55.820Z",
+    "lastSuccess": "2026-12-21T01:51:55.820Z",
+    "failures": 0
+  },
+  "topic/thinkers": {
+    "status": "timeout",
+    "checkedAt": "2026-12-21T01:52:40.835Z",
+    "lastSuccess": null,
+    "failures": 1
+  },
+  "topic/probes": {
+    "status": "ok",
+    "checkedAt": "2026-12-21T01:52:41.364Z",
+    "lastSuccess": "2026-12-21T01:52:41.364Z",
+    "failures": 0
+  },
+  "auto/types/Q82594/computer-scientist": {
+    "status": "paused",
+    "checkedAt": "2026-12-21T01:52:41.946Z",
+    "lastSuccess": null,
+    "failures": 1
+  },
+  "research/sculptors": {
+    "status": "paused",
+    "checkedAt": "2026-12-21T01:52:42.033Z",
+    "lastSuccess": null,
+    "failures": 1
+  },
+  "research/palaces": {
+    "status": "paused",
+    "checkedAt": "2026-12-21T01:52:42.035Z",
+    "lastSuccess": null,
+    "failures": 1
+  },
+  "gen/games/15d1ece2c160897f": {
+    "status": "paused",
+    "checkedAt": "2026-12-21T01:52:42.037Z",
+    "lastSuccess": null,
+    "failures": 1
+  },
+  "gen/movies/6a2e02ca55104794": {
+    "status": "paused",
+    "checkedAt": "2026-12-21T01:52:42.038Z",
+    "lastSuccess": null,
+    "failures": 1
+  },
+  "gen/bands/288d4969748c93d0": {
+    "status": "paused",
+    "checkedAt": "2026-12-21T01:52:42.040Z",
+    "lastSuccess": null,
+    "failures": 1
+  },
+  "auto/bands/Q1062400": {
+    "status": "paused",
+    "checkedAt": "2026-12-21T01:52:42.114Z",
+    "lastSuccess": null,
+    "failures": 1
+  },
+  "expand/sandwich": {
+    "status": "paused",
+    "checkedAt": "2026-12-21T01:52:42.205Z",
+    "lastSuccess": null,
+    "failures": 1
+  },
+  "topic/mountainsides": {
+    "status": "paused",
+    "checkedAt": "2026-12-21T01:52:42.209Z",
+    "lastSuccess": null,
+    "failures": 1
+  },
+  "auto/types/Q6625963/novelist": {
+    "status": "paused",
+    "checkedAt": "2026-12-21T01:52:42.211Z",
+    "lastSuccess": null,
+    "failures": 1
+  },
+  "falls": {
+    "status": "paused",
+    "checkedAt": "2026-12-21T01:52:42.289Z",
+    "lastSuccess": null,
+    "failures": 1
   }
 }
