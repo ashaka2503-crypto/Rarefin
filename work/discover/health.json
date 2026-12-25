@@ -25,8 +25,8 @@
   },
   "magic": {
     "status": "ok",
-    "checkedAt": "2026-12-25T05:15:20.733Z",
-    "lastSuccess": "2026-12-25T05:15:20.733Z",
+    "checkedAt": "2026-12-25T11:25:23.579Z",
+    "lastSuccess": "2026-12-25T11:25:23.579Z",
     "failures": 0
   },
   "world/painters": {
@@ -151,8 +151,8 @@
   },
   "parks": {
     "status": "ok",
-    "checkedAt": "2026-12-25T05:17:02.969Z",
-    "lastSuccess": "2026-12-25T05:17:02.969Z",
+    "checkedAt": "2026-12-25T11:27:58.016Z",
+    "lastSuccess": "2026-12-25T11:27:58.016Z",
     "failures": 0
   },
   "deserts": {
@@ -457,8 +457,8 @@
   },
   "gen/cartoons/113832e869c6cb1d": {
     "status": "ok",
-    "checkedAt": "2026-12-25T06:14:04.060Z",
-    "lastSuccess": "2026-12-25T06:14:04.060Z",
+    "checkedAt": "2026-12-25T11:25:54.136Z",
+    "lastSuccess": "2026-12-25T11:25:54.136Z",
     "failures": 0
   },
   "auto/movies/Q21858363": {
@@ -523,8 +523,8 @@
   },
   "gen/cartoons/b46a84dc67cf7629": {
     "status": "ok",
-    "checkedAt": "2026-12-25T07:32:51.802Z",
-    "lastSuccess": "2026-12-25T07:32:51.802Z",
+    "checkedAt": "2026-12-25T11:27:22.746Z",
+    "lastSuccess": "2026-12-25T11:27:22.746Z",
     "failures": 0
   },
   "auto/bands/Q316930": {
@@ -559,8 +559,8 @@
   },
   "research/chess": {
     "status": "ok",
-    "checkedAt": "2026-12-25T04:13:16.302Z",
-    "lastSuccess": "2026-12-25T04:13:16.302Z",
+    "checkedAt": "2026-12-25T11:25:34.645Z",
+    "lastSuccess": "2026-12-25T11:25:34.645Z",
     "failures": 0
   },
   "expand/caves": {
@@ -607,8 +607,8 @@
   },
   "auto/fields/battles": {
     "status": "ok",
-    "checkedAt": "2026-12-24T22:25:07.023Z",
-    "lastSuccess": "2026-12-24T22:25:07.023Z",
+    "checkedAt": "2026-12-25T11:26:24.183Z",
+    "lastSuccess": "2026-12-25T11:26:24.183Z",
     "failures": 0
   },
   "auto/types/Q128124/audio-engineer": {
@@ -619,20 +619,20 @@
   },
   "research/cycling": {
     "status": "ok",
-    "checkedAt": "2026-12-25T04:13:52.969Z",
-    "lastSuccess": "2026-12-25T04:13:52.969Z",
+    "checkedAt": "2026-12-25T11:26:54.489Z",
+    "lastSuccess": "2026-12-25T11:26:54.489Z",
     "failures": 0
   },
   "expand/lighthouses": {
     "status": "ok",
-    "checkedAt": "2026-12-25T04:14:00.182Z",
-    "lastSuccess": "2026-12-25T04:14:00.182Z",
+    "checkedAt": "2026-12-25T11:25:40.686Z",
+    "lastSuccess": "2026-12-25T11:25:40.686Z",
     "failures": 0
   },
   "gen/games/3d1e989dd2b6835c": {
     "status": "ok",
-    "checkedAt": "2026-12-24T14:34:55.587Z",
-    "lastSuccess": "2026-12-24T14:34:55.587Z",
+    "checkedAt": "2026-12-25T11:25:44.711Z",
+    "lastSuccess": "2026-12-25T11:25:44.711Z",
     "failures": 0
   },
   "gen/movies/65a3c5718629ede1": {
@@ -655,8 +655,8 @@
   },
   "auto/fields/mathematicians": {
     "status": "ok",
-    "checkedAt": "2026-12-25T04:14:22.015Z",
-    "lastSuccess": "2026-12-25T04:14:22.015Z",
+    "checkedAt": "2026-12-25T11:27:34.997Z",
+    "lastSuccess": "2026-12-25T11:27:34.997Z",
     "failures": 0
   },
   "auto/fields/baseball": {
@@ -685,14 +685,14 @@
   },
   "research/museums": {
     "status": "ok",
-    "checkedAt": "2026-12-25T05:15:37.346Z",
-    "lastSuccess": "2026-12-25T05:15:37.346Z",
+    "checkedAt": "2026-12-25T11:27:03.795Z",
+    "lastSuccess": "2026-12-25T11:27:03.795Z",
     "failures": 0
   },
   "gen/games/545d7eb069e65647": {
     "status": "ok",
-    "checkedAt": "2026-12-24T15:31:07.703Z",
-    "lastSuccess": "2026-12-24T15:31:07.703Z",
+    "checkedAt": "2026-12-25T11:27:06.257Z",
+    "lastSuccess": "2026-12-25T11:27:06.257Z",
     "failures": 0
   },
   "gen/movies/f2b08931d5606858": {
@@ -781,8 +781,8 @@
   },
   "topic/mountainsides": {
     "status": "ok",
-    "checkedAt": "2026-12-25T01:49:02.697Z",
-    "lastSuccess": "2026-12-25T01:49:02.697Z",
+    "checkedAt": "2026-12-25T11:26:09.532Z",
+    "lastSuccess": "2026-12-25T11:26:09.532Z",
     "failures": 0
   },
   "auto/types/Q6625963/novelist": {
@@ -1009,8 +1009,8 @@
   },
   "topic/boxing": {
     "status": "ok",
-    "checkedAt": "2026-12-25T00:22:48.436Z",
-    "lastSuccess": "2026-12-25T00:22:48.436Z",
+    "checkedAt": "2026-12-25T11:27:39.964Z",
+    "lastSuccess": "2026-12-25T11:27:39.964Z",
     "failures": 0
   },
   "auto/types/Q1906857/mechanical-engineer": {
@@ -1441,8 +1441,8 @@
   },
   "gen/bands/93adcb89bac16cb5": {
     "status": "ok",
-    "checkedAt": "2026-12-24T05:12:38.573Z",
-    "lastSuccess": "2026-12-24T05:12:38.573Z",
+    "checkedAt": "2026-12-25T11:25:52.462Z",
+    "lastSuccess": "2026-12-25T11:25:52.462Z",
     "failures": 0
   },
   "auto/movies/Q2421031": {
@@ -1471,8 +1471,8 @@
   },
   "gen/bands/0215d3f7e643ebaa": {
     "status": "ok",
-    "checkedAt": "2026-12-24T05:13:32.963Z",
-    "lastSuccess": "2026-12-24T05:13:32.963Z",
+    "checkedAt": "2026-12-25T11:27:20.539Z",
+    "lastSuccess": "2026-12-25T11:27:20.539Z",
     "failures": 0
   },
   "auto/bands/Q189045": {
@@ -1759,8 +1759,8 @@
   },
   "auto/types/Q38720/windmill": {
     "status": "ok",
-    "checkedAt": "2026-12-24T07:32:23.310Z",
-    "lastSuccess": "2026-12-24T07:32:23.310Z",
+    "checkedAt": "2026-12-25T11:26:27.980Z",
+    "lastSuccess": "2026-12-25T11:26:27.980Z",
     "failures": 0
   },
   "gen/movies/9a28b2c7d8cab968": {
@@ -1783,8 +1783,8 @@
   },
   "auto/types/Q4989906/monument": {
     "status": "ok",
-    "checkedAt": "2026-12-24T07:33:18.038Z",
-    "lastSuccess": "2026-12-24T07:33:18.038Z",
+    "checkedAt": "2026-12-25T11:27:54.334Z",
+    "lastSuccess": "2026-12-25T11:27:54.334Z",
     "failures": 0
   },
   "gen/movies/f02f21249e51e8f1": {
@@ -1903,8 +1903,8 @@
   },
   "gen/movies/ffd2620dae67c5fa": {
     "status": "ok",
-    "checkedAt": "2026-12-24T08:40:56.788Z",
-    "lastSuccess": "2026-12-24T08:40:56.788Z",
+    "checkedAt": "2026-12-25T11:25:50.726Z",
+    "lastSuccess": "2026-12-25T11:25:50.726Z",
     "failures": 0
   },
   "gen/bands/d04d2ef7b84a0a84": {
@@ -1927,8 +1927,8 @@
   },
   "gen/movies/c42f76ca9fbacb59": {
     "status": "ok",
-    "checkedAt": "2026-12-24T08:42:07.459Z",
-    "lastSuccess": "2026-12-24T08:42:07.459Z",
+    "checkedAt": "2026-12-25T11:27:13.726Z",
+    "lastSuccess": "2026-12-25T11:27:13.726Z",
     "failures": 0
   },
   "gen/bands/dd6f7f6c1f5efa70": {
@@ -2203,8 +2203,8 @@
   },
   "auto/games/Q1143118": {
     "status": "ok",
-    "checkedAt": "2026-12-22T16:33:45.613Z",
-    "lastSuccess": "2026-12-22T16:33:45.613Z",
+    "checkedAt": "2026-12-25T11:27:23.967Z",
+    "lastSuccess": "2026-12-25T11:27:23.967Z",
     "failures": 0
   },
   "auto/movies/Q4674071": {
@@ -2679,6 +2679,12 @@
     "status": "ok",
     "checkedAt": "2026-12-25T10:32:00.076Z",
     "lastSuccess": "2026-12-25T10:32:00.076Z",
+    "failures": 0
+  },
+  "auto/cartoons/Q1535153": {
+    "status": "ok",
+    "checkedAt": "2026-12-25T11:25:54.591Z",
+    "lastSuccess": "2026-12-25T11:25:54.591Z",
     "failures": 0
   }
 }
