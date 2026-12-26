@@ -25,14 +25,14 @@
   },
   "magic": {
     "status": "ok",
-    "checkedAt": "2026-12-26T05:25:52.554Z",
-    "lastSuccess": "2026-12-26T05:25:52.554Z",
+    "checkedAt": "2026-12-26T11:14:54.556Z",
+    "lastSuccess": "2026-12-26T11:14:54.556Z",
     "failures": 0
   },
   "world/painters": {
     "status": "ok",
-    "checkedAt": "2026-12-26T04:30:01.100Z",
-    "lastSuccess": "2026-12-26T04:30:01.100Z",
+    "checkedAt": "2026-12-26T11:15:22.300Z",
+    "lastSuccess": "2026-12-26T11:15:22.300Z",
     "failures": 0
   },
   "world/rivers": {
@@ -61,8 +61,8 @@
   },
   "gen/cartoons/d74b74b625efe6d7": {
     "status": "ok",
-    "checkedAt": "2026-12-26T06:24:43.263Z",
-    "lastSuccess": "2026-12-26T06:24:43.263Z",
+    "checkedAt": "2026-12-26T11:15:42.094Z",
+    "lastSuccess": "2026-12-26T11:15:42.094Z",
     "failures": 0
   },
   "auto/cartoons/Q846544": {
@@ -90,10 +90,10 @@
     "failures": 0
   },
   "topic/poetry": {
-    "status": "timeout",
-    "checkedAt": "2026-12-26T04:31:31.185Z",
-    "lastSuccess": "2026-12-25T14:34:01.872Z",
-    "failures": 2
+    "status": "ok",
+    "checkedAt": "2026-12-26T11:16:12.352Z",
+    "lastSuccess": "2026-12-26T11:16:12.352Z",
+    "failures": 0
   },
   "mountains": {
     "status": "ok",
@@ -121,8 +121,8 @@
   },
   "gen/cartoons/39d6ed87c46c86fd": {
     "status": "ok",
-    "checkedAt": "2026-12-26T07:42:28.730Z",
-    "lastSuccess": "2026-12-26T07:42:28.730Z",
+    "checkedAt": "2026-12-26T11:16:38.532Z",
+    "lastSuccess": "2026-12-26T11:16:38.532Z",
     "failures": 0
   },
   "auto/games/Q603481": {
@@ -151,8 +151,8 @@
   },
   "parks": {
     "status": "ok",
-    "checkedAt": "2026-12-26T05:27:34.799Z",
-    "lastSuccess": "2026-12-26T05:27:34.799Z",
+    "checkedAt": "2026-12-26T11:16:53.173Z",
+    "lastSuccess": "2026-12-26T11:16:53.173Z",
     "failures": 0
   },
   "deserts": {
@@ -361,8 +361,8 @@
   },
   "topic/airlines": {
     "status": "ok",
-    "checkedAt": "2026-12-26T05:27:31.954Z",
-    "lastSuccess": "2026-12-26T05:27:31.954Z",
+    "checkedAt": "2026-12-26T11:15:31.357Z",
+    "lastSuccess": "2026-12-26T11:15:31.357Z",
     "failures": 0
   },
   "gen/games/ea6aaeccd417247e": {
@@ -433,8 +433,8 @@
   },
   "topic/stadiums": {
     "status": "ok",
-    "checkedAt": "2026-12-26T05:26:02.954Z",
-    "lastSuccess": "2026-12-26T05:26:02.954Z",
+    "checkedAt": "2026-12-26T11:16:23.185Z",
+    "lastSuccess": "2026-12-26T11:16:23.185Z",
     "failures": 0
   },
   "gen/games/0bc4ec68adfaa537": {
@@ -535,14 +535,14 @@
   },
   "auto/fields/ships": {
     "status": "ok",
-    "checkedAt": "2026-12-26T02:32:53.469Z",
-    "lastSuccess": "2026-12-26T02:32:53.469Z",
+    "checkedAt": "2026-12-26T11:15:50.330Z",
+    "lastSuccess": "2026-12-26T11:15:50.330Z",
     "failures": 0
   },
   "expand/sauces": {
     "status": "ok",
-    "checkedAt": "2026-12-26T02:34:23.857Z",
-    "lastSuccess": "2026-12-26T02:34:23.857Z",
+    "checkedAt": "2026-12-26T11:15:51.489Z",
+    "lastSuccess": "2026-12-26T11:15:51.489Z",
     "failures": 0
   },
   "auto/types/Q153562/opera-house": {
@@ -601,14 +601,14 @@
   },
   "expand/zoos": {
     "status": "ok",
-    "checkedAt": "2026-12-26T02:34:25.863Z",
-    "lastSuccess": "2026-12-26T02:34:25.863Z",
+    "checkedAt": "2026-12-26T11:16:40.228Z",
+    "lastSuccess": "2026-12-26T11:16:40.228Z",
     "failures": 0
   },
   "auto/fields/battles": {
     "status": "ok",
-    "checkedAt": "2026-12-25T23:21:14.136Z",
-    "lastSuccess": "2026-12-25T23:21:14.136Z",
+    "checkedAt": "2026-12-26T11:16:50.691Z",
+    "lastSuccess": "2026-12-26T11:16:50.691Z",
     "failures": 0
   },
   "auto/types/Q128124/audio-engineer": {
@@ -1057,8 +1057,8 @@
   },
   "gen/games/83ec956320e02cbf": {
     "status": "ok",
-    "checkedAt": "2026-12-25T15:28:31.868Z",
-    "lastSuccess": "2026-12-25T15:28:31.868Z",
+    "checkedAt": "2026-12-26T11:15:32.671Z",
+    "lastSuccess": "2026-12-26T11:15:32.671Z",
     "failures": 0
   },
   "gen/movies/b0efd4e1686c1597": {
@@ -1087,8 +1087,8 @@
   },
   "gen/games/c7b33f2d845f77ef": {
     "status": "ok",
-    "checkedAt": "2026-12-25T16:26:52.390Z",
-    "lastSuccess": "2026-12-25T16:26:52.390Z",
+    "checkedAt": "2026-12-26T11:16:23.695Z",
+    "lastSuccess": "2026-12-26T11:16:23.695Z",
     "failures": 0
   },
   "gen/movies/7ac9bda64577a556": {
@@ -1129,8 +1129,8 @@
   },
   "gen/bands/4b7104640d9b610b": {
     "status": "ok",
-    "checkedAt": "2026-12-25T06:12:12.559Z",
-    "lastSuccess": "2026-12-25T06:12:12.559Z",
+    "checkedAt": "2026-12-26T11:15:40.170Z",
+    "lastSuccess": "2026-12-26T11:15:40.170Z",
     "failures": 0
   },
   "auto/cartoons/Q172980": {
@@ -1165,8 +1165,8 @@
   },
   "gen/bands/c7fc5ba62d632d22": {
     "status": "ok",
-    "checkedAt": "2026-12-25T06:14:02.002Z",
-    "lastSuccess": "2026-12-25T06:14:02.002Z",
+    "checkedAt": "2026-12-26T11:16:36.822Z",
+    "lastSuccess": "2026-12-26T11:16:36.822Z",
     "failures": 0
   },
   "auto/games/Q18822231": {
@@ -1507,8 +1507,8 @@
   },
   "auto/cartoons/Q12912091": {
     "status": "ok",
-    "checkedAt": "2026-12-21T15:34:24.935Z",
-    "lastSuccess": "2026-12-21T15:34:24.935Z",
+    "checkedAt": "2026-12-26T11:15:43.940Z",
+    "lastSuccess": "2026-12-26T11:15:43.940Z",
     "failures": 0
   },
   "auto/types/Q639669/musician": {
@@ -1627,8 +1627,8 @@
   },
   "auto/types/Q11436/aircraft": {
     "status": "ok",
-    "checkedAt": "2026-12-25T08:40:06.456Z",
-    "lastSuccess": "2026-12-25T08:40:06.456Z",
+    "checkedAt": "2026-12-26T11:15:54.194Z",
+    "lastSuccess": "2026-12-26T11:15:54.194Z",
     "failures": 0
   },
   "gen/games/e0fe67edb90e27f6": {
@@ -1657,8 +1657,8 @@
   },
   "auto/types/Q2160801/skirt": {
     "status": "ok",
-    "checkedAt": "2026-12-25T09:32:54.574Z",
-    "lastSuccess": "2026-12-25T09:32:54.574Z",
+    "checkedAt": "2026-12-26T11:16:51.501Z",
+    "lastSuccess": "2026-12-26T11:16:51.501Z",
     "failures": 0
   },
   "gen/games/05a35010adcc67dc": {
@@ -1813,8 +1813,8 @@
   },
   "gen/movies/08e42e451d7a7410": {
     "status": "ok",
-    "checkedAt": "2026-12-25T09:32:41.925Z",
-    "lastSuccess": "2026-12-25T09:32:41.925Z",
+    "checkedAt": "2026-12-26T11:15:33.686Z",
+    "lastSuccess": "2026-12-26T11:15:33.686Z",
     "failures": 0
   },
   "gen/bands/13ea6ecab7480917": {
@@ -1837,8 +1837,8 @@
   },
   "gen/movies/6d998f4168ade210": {
     "status": "ok",
-    "checkedAt": "2026-12-25T09:33:58.898Z",
-    "lastSuccess": "2026-12-25T09:33:58.898Z",
+    "checkedAt": "2026-12-26T11:16:31.056Z",
+    "lastSuccess": "2026-12-26T11:16:31.056Z",
     "failures": 0
   },
   "gen/bands/bd46027060fbf800": {
@@ -2443,8 +2443,8 @@
   },
   "auto/games/Q57775833": {
     "status": "ok",
-    "checkedAt": "2026-12-23T17:31:30.354Z",
-    "lastSuccess": "2026-12-23T17:31:30.354Z",
+    "checkedAt": "2026-12-26T11:16:38.966Z",
+    "lastSuccess": "2026-12-26T11:16:38.966Z",
     "failures": 0
   },
   "auto/bands/Q599510": {
