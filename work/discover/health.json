@@ -1,27 +1,27 @@
 {
   "specialist/birds.zip": {
     "status": "ok",
-    "checkedAt": "2026-12-22T09:53:43.444Z",
-    "lastSuccess": "2026-12-22T09:53:43.444Z",
+    "checkedAt": "2026-12-29T09:55:47.659Z",
+    "lastSuccess": "2026-12-29T09:55:47.659Z",
     "failures": 0
   },
   "specialist/airports.csv": {
     "status": "ok",
-    "checkedAt": "2026-12-22T09:53:44.249Z",
-    "lastSuccess": "2026-12-22T09:53:44.249Z",
+    "checkedAt": "2026-12-29T09:55:48.756Z",
+    "lastSuccess": "2026-12-29T09:55:48.756Z",
     "failures": 0
   },
   "specialist/gnis.zip": {
     "status": "ok",
-    "checkedAt": "2026-12-22T09:53:50.940Z",
-    "lastSuccess": "2026-12-22T09:53:50.940Z",
+    "checkedAt": "2026-12-29T09:55:56.740Z",
+    "lastSuccess": "2026-12-29T09:55:56.740Z",
     "failures": 0
   },
   "specialist/itis.zip": {
-    "status": "timeout",
-    "checkedAt": "2026-12-22T09:57:51.031Z",
-    "lastSuccess": "2026-12-20T18:29:33.102Z",
-    "failures": 1
+    "status": "ok",
+    "checkedAt": "2026-12-29T09:57:23.272Z",
+    "lastSuccess": "2026-12-29T09:57:23.272Z",
+    "failures": 0
   },
   "magic": {
     "status": "ok",
